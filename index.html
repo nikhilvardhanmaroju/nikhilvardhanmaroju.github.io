@@ -377,72 +377,167 @@ section[id], main[id] { scroll-margin-top: calc(var(--site-nav-height) + 0.85rem
 /* Paper-tear band: a paper surface blended with the portfolio
    theme sits flush below the hero, hero Brown #9b4922 at the top
    transitioning smoothly to the dark mocha #241a12 of the section
-   below, so there is no visible boundary above or below, with the
-   grey crumpled-paper texture in the surface and the breakage.
-   One 7.5s loop, smooth transitions throughout: the intact paper
-   cracks along a jagged seam, tears open as the two halves peel
-   back with curled grey undersides, the phrase comes up out of
-   the torn opening over a near-black brown interior and stays
-   fully visible about 2 seconds, then goes back in as the paper
-   closes and heals seamless, a brief pause, and the cycle
-   repeats. Band height is fixed through the cycle, so there is
-   no layout shift. */
-.marquee { height: clamp(11.5rem, 20vw, 15.5rem); margin-top: 0; background-color: #241a12; box-shadow: none; isolation: isolate; }
+   below, so there is no visible boundary above or below.
+   One 4.4s loop, smooth transitions throughout, and no crack
+   line at any point: after a brief healed pause the upper and
+   lower halves simply open apart over about 0.9 seconds, their
+   torn edges brown paper only with no curled or light layer on
+   either border, as the phrase comes
+   up out of the opening over a near-black brown interior and
+   stays fully visible about 2 seconds, then goes back in as
+   the halves close over about 0.9 seconds at the same speed
+   and heal seamless, and the cycle repeats. Band height is
+   fixed through the cycle, so there is no layout shift. */
+.marquee { --band-h: clamp(11.5rem, 20vw, 15.5rem); height: var(--band-h); margin-top: 0; background-color: #241a12; box-shadow: none; isolation: isolate; }
 .marquee-toggle { top: auto; bottom: 1rem; right: 1rem; z-index: 10; transform: none; color: #FFFDF6; background: rgba(36, 26, 18, 0.88); border-color: rgba(244, 217, 160, 0.35); box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.35); }
 .marquee-toggle:hover, .marquee-toggle:focus-visible { color: var(--accent-strong); border-color: var(--accent-strong); }
 .paper-stage { position: absolute; inset: 0; z-index: 1; overflow: hidden; perspective: 900px; }
 .paper-interior { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 72% 96% at 50% 46%, #2e1c10 0%, #170d07 55%, #0a0503 100%); }
 .paper-interior::after { content: ""; position: absolute; inset: 0; opacity: 0.14; background-image: url(assets/asset-01.webp); background-size: cover; background-position: center; mix-blend-mode: multiply; }
-.paper-text { position: absolute; inset: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; column-gap: 0.28em; margin: 0; padding: 0 6vw; text-align: center; font-family: "Anton", "Archivo", sans-serif; font-weight: 400; font-size: min(3.57vw, 4rem); letter-spacing: 0.005em; line-height: 1.04; text-shadow: 0 2px 3px rgba(0, 0, 0, 0.65), 0 4px 22px rgba(0, 0, 0, 0.6); opacity: 0; transform: translateY(55%) scale(0.6); will-change: transform, opacity; animation: paperText 7.5s linear infinite; }
+.paper-text { position: absolute; inset: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; column-gap: 0.28em; margin: 0; padding: 0 6vw; text-align: center; font-family: "Anton", "Archivo", sans-serif; font-weight: 400; font-size: min(3.57vw, 4rem); letter-spacing: 0.005em; line-height: 1.04; text-shadow: 0 2px 3px rgba(0, 0, 0, 0.65), 0 4px 22px rgba(0, 0, 0, 0.6); opacity: 0; transform: translateY(55%) scale(0.6); will-change: transform, opacity; animation: paperText 4.4s linear infinite; }
 .paper-half { position: absolute; left: 0; right: 0; height: 56%; z-index: 3; will-change: transform; }
-.paper-half-top { top: 0; transform-origin: 50% 0; filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.55)); animation: paperTop 7.5s linear infinite; }
-.paper-half-bottom { top: 44%; transform-origin: 50% 100%; filter: drop-shadow(0 -14px 16px rgba(0, 0, 0, 0.55)); animation: paperBottom 7.5s linear infinite; }
+.paper-half-top { top: 0; transform-origin: 50% 0; filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.55)); animation: paperTop 4.4s linear infinite; }
+.paper-half-bottom { top: 44%; transform-origin: 50% 100%; filter: drop-shadow(0 -14px 16px rgba(0, 0, 0, 0.55)); animation: paperBottom 4.4s linear infinite; }
 .paper-panel { position: absolute; inset: 0; background-image: url(assets/asset-01.webp), linear-gradient(to bottom, #9b4922 0%, #7c3f22 38%, #4a2e1c 72%, #241a12 100%); background-size: cover, 100% 178.6%; background-blend-mode: multiply; }
 .paper-half-top .paper-panel { background-position: center 30%, center top; clip-path: polygon(0 0, 100% 0, 100% 85.7%, 93% 92.9%, 85% 80.4%, 77% 91.1%, 69% 78.6%, 61% 92.9%, 53% 82.1%, 45% 94.6%, 37% 80.4%, 29% 91.1%, 21% 78.6%, 13% 92.9%, 6% 82.1%, 0 89.3%); }
 .paper-half-bottom .paper-panel { background-position: center 70%, center bottom; clip-path: polygon(0 10.7%, 6% 3.6%, 13% 14.3%, 21% 0, 29% 12.5%, 37% 1.8%, 45% 16.1%, 53% 3.6%, 61% 14.3%, 69% 0, 77% 12.5%, 85% 1.8%, 93% 14.3%, 100% 7.1%, 100% 100%, 0 100%); }
-.paper-curl { position: absolute; left: 0; right: 0; height: 27%; z-index: 2; opacity: 0; background-image: linear-gradient(rgba(155, 73, 34, 0.22), rgba(36, 26, 18, 0.34)), url(assets/asset-01.webp); background-size: cover; filter: brightness(0.82) contrast(1.05); will-change: transform, opacity; }
-.paper-half-top .paper-curl { top: 62%; transform-origin: 50% 100%; background-position: center 62%; clip-path: polygon(0 100%, 6% 74%, 13% 96%, 21% 62%, 29% 92%, 37% 68%, 45% 100%, 53% 72%, 61% 96%, 69% 62%, 77% 92%, 85% 68%, 93% 96%, 100% 80%, 100% 100%); animation: paperCurlTop 7.5s linear infinite; }
-.paper-half-bottom .paper-curl { top: 11%; transform-origin: 50% 0; background-position: center 38%; clip-path: polygon(0 0, 100% 0, 100% 20%, 93% 4%, 85% 32%, 77% 8%, 69% 38%, 61% 4%, 53% 28%, 45% 0, 37% 32%, 29% 8%, 21% 38%, 13% 4%, 6% 26%, 0 0); animation: paperCurlBottom 7.5s linear infinite; }
-.paper-crack { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.paper-crack path { fill: none; stroke: rgba(16, 7, 3, 0.9); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; vector-effect: non-scaling-stroke; animation: paperCrack 7.5s linear infinite; }
-.paper-crack path.is-light { stroke: rgba(230, 225, 218, 0.4); stroke-width: 4.6; transform: translateY(2px); }
 .paper-fade { position: absolute; inset: 0; z-index: 6; pointer-events: none; background: linear-gradient(to bottom, #9b4922 0%, rgba(155, 73, 34, 0) 18%, rgba(36, 26, 18, 0) 82%, #241a12 100%); }
+/* Dust and small stone particles across the entire crack, like
+   grit shaken loose when rock breaks: fine dust motes, sharper
+   grit, soft blurred puffs, and small angular rock fragments
+   with a light-to-shadow gradient plus a facet overlay so they
+   read as tiny rocks, spread edge to edge across the full width
+   of the opening (not only around the phrase).
+   One fall-and-settle per cycle, not a continuous shower: each
+   particle runs a single animation on the same 4.4s loop as the
+   paper, offset only by its small --dly detach delay, so nothing
+   respawns and nothing new enters during the hold. As the crack
+   opens the particles detach from the top inside edge and fall
+   once, in one smooth accelerating motion (a single easing curve
+   over the whole fall, so there is no stop-start or stuck point
+   mid-fall), tumbling as they go. Speed is set by type: rock
+   fragments land first, then grit, motes, and far dust, with the
+   soft puffs drifting down last; the fall is deliberately gentle,
+   about 45% slower than a quick drop, and all have settled by
+   about 3.3s, while the phrase holds fully visible until 3.5s.
+   The fall distance is half the band height (plus a small
+   per-particle
+   depth variation), so every particle comes to rest in a loose
+   layer near the bottom inside edge, below the phrase, whatever
+   the viewport size. Settled dust stays faintly visible through
+   the hold, then fades out as the paper closes over it, so the
+   healed paper shows none. The layer sits above the text but
+   below the paper halves. Pausing the band pauses every
+   particle with it, and reduced motion hides the layer. */
+.paper-dust { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.paper-dust i { position: absolute; left: var(--x); top: calc(15% + var(--y) * 0.18); width: var(--s); height: calc(var(--s) * var(--ar, 1)); background: radial-gradient(circle at 32% 26%, var(--hi) 0%, var(--c) 46%, var(--sh) 100%); opacity: 0; border-radius: 38% 62% 55% 45% / 48% 42% 58% 52%; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.35); will-change: transform, opacity; }
+.paper-dust i.far { filter: blur(0.7px); box-shadow: none; }
+.paper-dust i.grit { border-radius: 30% 70% 62% 38% / 55% 35% 65% 45%; }
+.paper-dust i.grit.r2 { border-radius: 65% 35% 40% 60% / 38% 62% 35% 65%; }
+.paper-dust i.grit.r3 { border-radius: 45% 55% 70% 30% / 60% 45% 55% 40%; }
+.paper-dust i.frag { border-radius: 1px; background: linear-gradient(135deg, var(--hi) 0%, var(--c) 38%, var(--sh) 78%, #2a180d 100%); box-shadow: none; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5)); }
+.paper-dust i.frag::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255, 240, 214, 0.4) 0 30%, rgba(255, 240, 214, 0) 31% 57%, rgba(0, 0, 0, 0.42) 58% 100%); }
+.paper-dust i.frag.f1 { clip-path: polygon(22% 0, 92% 14%, 100% 62%, 64% 100%, 8% 84%, 0 34%); }
+.paper-dust i.frag.f2 { clip-path: polygon(8% 18%, 58% 0, 100% 38%, 82% 96%, 30% 100%, 0 64%); }
+.paper-dust i.frag.f3 { clip-path: polygon(38% 0, 100% 26%, 76% 100%, 16% 92%, 0 40%); }
+.paper-dust i.frag.f4 { clip-path: polygon(0 26%, 44% 0, 96% 20%, 88% 78%, 46% 100%, 6% 82%); }
+.paper-dust i.soft { border-radius: 50%; background: radial-gradient(circle, var(--c) 0%, rgba(0, 0, 0, 0) 72%); box-shadow: none; filter: blur(2px); }
+/* Settled-layer depth variation, so the resting dust forms a
+   loose layer near the bottom edge instead of one straight line. */
+.paper-dust i:nth-child(7n+1) { --depth: 0.94; }
+.paper-dust i:nth-child(7n+2) { --depth: 1.0; }
+.paper-dust i:nth-child(7n+3) { --depth: 0.97; }
+.paper-dust i:nth-child(7n+4) { --depth: 1.03; }
+.paper-dust i:nth-child(7n+5) { --depth: 0.92; }
+.paper-dust i:nth-child(7n+6) { --depth: 1.01; }
+.paper-dust i:nth-child(7n+7) { --depth: 0.96; }
+/* One 4.4s cycle per particle, synced to the paper loop. The
+   move and fade run as separate animations on the same duration
+   and detach delay: movement is a single eased fall then rest,
+   fading brings the particle in as it detaches, dims it to a
+   faint settled layer through the hold, and takes it out as the
+   paper closes. */
+.paper-dust i { animation: dustSettleMote 4.4s linear infinite, dustSettleFade 4.4s linear infinite; animation-delay: var(--dly, 0s), var(--dly, 0s); }
+.paper-dust i.frag { animation-name: dustSettleFrag, dustSettleFade; }
+.paper-dust i.grit { animation-name: dustSettleGrit, dustSettleFade; }
+.paper-dust i.far { animation-name: dustSettleFar, dustSettleFade; }
+.paper-dust i.soft { animation-name: dustSettleSoft, dustSettleFadeSoft; }
+/* Fall windows on the 4.4s loop (plus each particle's detach
+   delay of up to 0.28s): the crack opens 13.6% to 34.1%, so
+   particles detach from 14% as the opening parts. Each fall
+   span is stretched about 45% for a slower, gentler descent:
+   fragments land at 45.9%, grit 51.7%, motes 57.5%, far dust
+   63.3%, soft puffs 69.1% (about 3.3s at the latest, inside
+   the text hold, before closing starts at 79.5%). From
+   landing to 79.5% the transform does not change at
+   all, the particle simply rests where it settled while the
+   phrase holds, then the closing paper covers it. One easing
+   curve spans each whole fall, accelerating gently like gravity
+   and easing into the landing, with the tumble and drift inside
+   the same interpolation, so the motion never pauses mid-fall. */
+@keyframes dustSettleFrag {
+  0%, 14% { transform: translate3d(0, -0.3rem, 0) rotate(0deg) scaleX(1); animation-timing-function: cubic-bezier(0.42, 0, 0.72, 0.72); }
+  45.9%, 100% { transform: translate3d(var(--dx), calc(var(--band-h) * 0.5 * var(--depth, 1)), 0) rotate(var(--r)) scaleX(1); }
+}
+@keyframes dustSettleGrit {
+  0%, 14% { transform: translate3d(0, -0.3rem, 0) rotate(0deg) scaleX(1); animation-timing-function: cubic-bezier(0.4, 0, 0.68, 0.74); }
+  51.7%, 100% { transform: translate3d(var(--dx), calc(var(--band-h) * 0.5 * var(--depth, 1)), 0) rotate(var(--r)) scaleX(1); }
+}
+@keyframes dustSettleMote {
+  0%, 14% { transform: translate3d(0, -0.3rem, 0) rotate(0deg) scaleX(1); animation-timing-function: cubic-bezier(0.38, 0, 0.62, 0.78); }
+  57.5%, 100% { transform: translate3d(var(--dx), calc(var(--band-h) * 0.5 * var(--depth, 1)), 0) rotate(var(--r)) scaleX(1); }
+}
+@keyframes dustSettleFar {
+  0%, 14% { transform: translate3d(0, -0.3rem, 0) rotate(0deg) scaleX(1); animation-timing-function: cubic-bezier(0.36, 0, 0.58, 0.8); }
+  63.3%, 100% { transform: translate3d(var(--dx), calc(var(--band-h) * 0.5 * var(--depth, 1)), 0) rotate(var(--r)) scaleX(1); }
+}
+@keyframes dustSettleSoft {
+  0%, 14% { transform: translate3d(0, -0.3rem, 0) rotate(0deg) scale(0.8); animation-timing-function: cubic-bezier(0.34, 0, 0.55, 0.82); }
+  69.1%, 100% { transform: translate3d(var(--dx), calc(var(--band-h) * 0.5 * var(--depth, 1)), 0) rotate(var(--r)) scale(1.25); }
+}
+/* In as the crack opens, full strength through the fall, dimming
+   to a faint settled layer that rests through the text hold,
+   then out as the paper closes (79.5% to 89%), nothing on the
+   healed paper. Soft puffs settle fainter still, like dust
+   hanging then thinning at the bottom. */
+@keyframes dustSettleFade {
+  0%, 14% { opacity: 0; }
+  19% { opacity: var(--o); }
+  52%, 79.5% { opacity: calc(var(--o) * 0.45); }
+  89%, 100% { opacity: 0; }
+}
+@keyframes dustSettleFadeSoft {
+  0%, 14% { opacity: 0; }
+  20% { opacity: var(--o); }
+  56%, 79.5% { opacity: calc(var(--o) * 0.35); }
+  89%, 100% { opacity: 0; }
+}
+/* Timing on the 4.4s loop: healed pause to 13.6% (0.6s), halves
+   open 13.6% to 34.1% (0.9s), phrase fully up and held to 79.5%
+   (2s), halves close 79.5% to 100% (0.9s, same span and easing
+   as opening). No crack line is drawn at any point, and the
+   closed halves carry no shadow, so the healed paper shows no
+   seam. */
 @keyframes paperTop {
-  0%, 14% { transform: translateY(0) rotateX(0deg); filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.18)); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  34%, 65% { transform: translateY(-47%) rotateX(15deg); filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.55)); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  85%, 100% { transform: translateY(0) rotateX(0deg); filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.18)); }
+  0%, 13.6% { transform: translateY(0) rotateX(0deg); filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0)); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  34.1%, 79.5% { transform: translateY(-47%) rotateX(15deg); filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.55)); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  100% { transform: translateY(0) rotateX(0deg); filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0)); }
 }
 @keyframes paperBottom {
-  0%, 14% { transform: translateY(0) rotateX(0deg); filter: drop-shadow(0 -1px 2px rgba(0, 0, 0, 0.18)); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  34%, 65% { transform: translateY(47%) rotateX(-15deg); filter: drop-shadow(0 -14px 16px rgba(0, 0, 0, 0.55)); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  85%, 100% { transform: translateY(0) rotateX(0deg); filter: drop-shadow(0 -1px 2px rgba(0, 0, 0, 0.18)); }
-}
-@keyframes paperCurlTop {
-  0%, 16% { opacity: 0; transform: rotateX(86deg); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  36%, 63% { opacity: 1; transform: rotateX(26deg); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  83%, 100% { opacity: 0; transform: rotateX(86deg); }
-}
-@keyframes paperCurlBottom {
-  0%, 16% { opacity: 0; transform: rotateX(-86deg); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  36%, 63% { opacity: 1; transform: rotateX(-26deg); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  83%, 100% { opacity: 0; transform: rotateX(-86deg); }
+  0%, 13.6% { transform: translateY(0) rotateX(0deg); filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0)); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  34.1%, 79.5% { transform: translateY(47%) rotateX(-15deg); filter: drop-shadow(0 -14px 16px rgba(0, 0, 0, 0.55)); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  100% { transform: translateY(0) rotateX(0deg); filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0)); }
 }
 @keyframes paperText {
-  0%, 20% { opacity: 0; transform: translateY(55%) scale(0.6); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-  38%, 65% { opacity: 1; transform: translateY(0) scale(1); animation-timing-function: cubic-bezier(0.55, 0, 0.65, 0.4); }
-  83%, 100% { opacity: 0; transform: translateY(55%) scale(0.6); }
-}
-@keyframes paperCrack {
-  0%, 6% { stroke-dashoffset: 100; opacity: 0; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  14%, 19% { stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  27%, 78% { stroke-dashoffset: 0; opacity: 0; }
-  85%, 90% { stroke-dashoffset: 0; opacity: 0.85; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  97%, 100% { stroke-dashoffset: 100; opacity: 0; }
+  0%, 19.3% { opacity: 0; transform: translateY(55%) scale(0.6); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  34.1%, 79.5% { opacity: 1; transform: translateY(0) scale(1); animation-timing-function: cubic-bezier(0.55, 0, 0.65, 0.4); }
+  95.5%, 100% { opacity: 0; transform: translateY(55%) scale(0.6); }
 }
 @media (max-width: 640px) {
-  .marquee { height: 13rem; }
+  .marquee { --band-h: 13rem; }
   .marquee-toggle { bottom: 0.65rem; right: 0.65rem; width: 2rem; height: 2rem; }
   .paper-text { padding: 0 9vw; row-gap: 0.1em; font-size: 7.1vw; }
+  .paper-dust i:nth-child(2n) { display: none; }
 }
 
 /* My Story */
@@ -654,10 +749,41 @@ button.branch-map-link { width: 100%; padding: 0; border: 0; background: transpa
   .paper-text { animation: none !important; opacity: 1 !important; transform: none !important; }
   .paper-half-top { animation: none !important; transform: translateY(-47%) rotateX(15deg) !important; }
   .paper-half-bottom { animation: none !important; transform: translateY(47%) rotateX(-15deg) !important; }
-  .paper-half-top .paper-curl { animation: none !important; opacity: 1 !important; transform: rotateX(26deg) !important; }
-  .paper-half-bottom .paper-curl { animation: none !important; opacity: 1 !important; transform: rotateX(-26deg) !important; }
-  .paper-crack path { animation: none !important; opacity: 0 !important; }
+  .paper-dust { display: none !important; }
   .hero-hint { animation: none !important; }
+}
+/* Recommendations — LinkedIn screenshot cards stacked one below
+   the other in reading order 1, 2, 3, 4, in a single column
+   centered in the section at a comfortable reading width, on
+   desktop as well as mobile. Each card carries the thin golden
+   border and soft dark golden shadow of the About photo, and
+   links to the LinkedIn recommendations page. */
+.recommendations-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.75rem, 3vw, 2.5rem); max-width: 54rem; margin-inline: auto; }
+/* The figure carries the scroll reveal; the link inside carries
+   the border, shadow, and hover lift, so the two transforms
+   never fight. */
+.recommendation-card { margin: 0; }
+.recommendation-link { display: block; overflow: hidden; border: 1px solid rgba(217, 169, 79, 0.9); border-radius: 0.75rem; background: #ffffff; text-decoration: none; box-shadow: 0 1.5rem 3rem rgba(110, 72, 14, 0.62), 0 0.5rem 1.25rem rgba(82, 53, 9, 0.55), 0 0 2.5rem rgba(146, 101, 24, 0.38); transition: transform 0.35s ease, box-shadow 0.35s ease; }
+.recommendation-link img { display: block; width: 100%; height: auto; }
+.recommendation-link:hover { transform: translateY(-4px); box-shadow: 0 2rem 3.75rem rgba(110, 72, 14, 0.72), 0 0.75rem 1.5rem rgba(82, 53, 9, 0.6), 0 0 3rem rgba(146, 101, 24, 0.46); }
+.recommendation-link:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) {
+  .recommendation-link { transition: none; }
+  .recommendation-link:hover { transform: none; }
+}
+@media (max-width: 900px) {
+  /* The brand never shrinks under the nav; the nav wraps instead. */
+  .brand-group { flex: 0 0 auto; }
+  .site-nav nav { flex-wrap: wrap; justify-content: flex-end; row-gap: 0; min-width: 0; }
+}
+@media (max-width: 680px) {
+  /* Six nav items no longer fit beside the name on a phone, so the
+     header stacks: brand row on top, nav wrapping below it. The
+     existing script syncs the taller header height to the page
+     padding and anchor scroll offset. */
+  .site-nav { flex-direction: column; align-items: stretch; gap: 0.35rem; padding: 0.65rem 1rem; }
+  .site-nav nav { justify-content: flex-start; gap: 0.15rem 0.95rem; max-width: none; }
+  .site-nav nav a { padding: 0.3rem 0; font-size: 0.8rem; }
 }
 </style>
 </head>
@@ -677,6 +803,7 @@ button.branch-map-link { width: 100%; padding: 0; border: 0; background: transpa
     <a href="#approach">Approach</a>
     <a href="#about">About</a>
     <a href="#credentials">Credentials</a>
+    <a href="#recommendations">Recommendations</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -707,18 +834,118 @@ button.branch-map-link { width: 100%; padding: 0; border: 0; background: transpa
     <div class="paper-stage" aria-hidden="true">
       <div class="paper-interior"></div>
       <p class="paper-text"><span class="marquee-word-pale">BUILDING</span> <span class="marquee-word-gold">GROWTH</span> <span class="marquee-word-pale">WITH</span> <span class="marquee-word-gold">INTENTION</span></p>
-      <div class="paper-half paper-half-top"><div class="paper-panel"></div><div class="paper-curl"></div></div>
-      <div class="paper-half paper-half-bottom"><div class="paper-panel"></div><div class="paper-curl"></div></div>
-      <svg class="paper-crack" viewBox="0 0 1000 260" preserveAspectRatio="none" focusable="false">
-        <path class="is-light" pathLength="100" d="M0 130 L60 120 L130 135 L210 114 L290 133 L370 117 L450 138 L530 120 L610 135 L690 114 L770 133 L850 117 L930 135 L1000 125"></path>
-        <path class="is-light" pathLength="100" d="M290 133 L322 102 L306 74"></path>
-        <path class="is-light" pathLength="100" d="M610 135 L642 104 L626 78"></path>
-        <path class="is-light" pathLength="100" d="M450 138 L482 168 L466 196"></path>
-        <path pathLength="100" d="M0 130 L60 120 L130 135 L210 114 L290 133 L370 117 L450 138 L530 120 L610 135 L690 114 L770 133 L850 117 L930 135 L1000 125"></path>
-        <path pathLength="100" d="M290 133 L322 102 L306 74"></path>
-        <path pathLength="100" d="M610 135 L642 104 L626 78"></path>
-        <path pathLength="100" d="M450 138 L482 168 L466 196"></path>
-      </svg>
+      <div class="paper-dust">
+        <i class="g1 grit r1" style="--x:32.9%;--y:22.5%;--s:3.0px;--ar:0.81;--hi:#f7e8c8;--c:#e0c08f;--sh:#9a7448;--o:0.63;--dx:-0.19rem;--dy:5.62rem;--r:69deg;--dly:0.10s"></i>
+        <i class="g1 frag f2" style="--x:92.3%;--y:15.9%;--s:6.2px;--ar:0.96;--hi:#f7e8c8;--c:#e0c08f;--sh:#9a7448;--o:0.70;--dx:0.17rem;--dy:8.24rem;--r:-221deg;--dly:0.25s"></i>
+        <i class="g1 soft" style="--x:80.7%;--y:30.5%;--s:11.8px;--ar:0.84;--hi:#d9b47f;--c:#a9744a;--sh:#57371f;--o:0.13;--dx:1.07rem;--dy:6.49rem;--r:0deg;--dly:0.03s"></i>
+        <i class="g1 far" style="--x:85.6%;--y:17.8%;--s:1.5px;--ar:1.00;--hi:#d9b47f;--c:#a9744a;--sh:#57371f;--o:0.37;--dx:1.04rem;--dy:6.23rem;--r:87deg;--dly:0.11s"></i>
+        <i class="g1 grit r1" style="--x:27.0%;--y:16.4%;--s:3.1px;--ar:1.15;--hi:#a9744a;--c:#6e452a;--sh:#331d10;--o:0.51;--dx:0.34rem;--dy:7.43rem;--r:16deg;--dly:0.19s"></i>
+        <i class="g1 frag f2" style="--x:72.0%;--y:21.6%;--s:6.9px;--ar:0.92;--hi:#e0a878;--c:#b06a3e;--sh:#5f341c;--o:0.79;--dx:-0.23rem;--dy:7.04rem;--r:-219deg;--dly:0.06s"></i>
+        <i class="g1 soft" style="--x:58.8%;--y:28.0%;--s:13.2px;--ar:0.86;--hi:#a9744a;--c:#6e452a;--sh:#331d10;--o:0.10;--dx:1.10rem;--dy:5.21rem;--r:-18deg;--dly:0.28s"></i>
+        <i class="g1 frag f2 settle" style="--x:33.6%;--y:20.8%;--s:8.0px;--ar:1.01;--hi:#f7e8c8;--c:#e0c08f;--sh:#9a7448;--o:0.78;--dx:-0.04rem;--dy:8.49rem;--r:-124deg;--dly:0.19s"></i>
+        <i class="g1" style="--x:73.9%;--y:16.1%;--s:2.4px;--ar:1.13;--hi:#d9b47f;--c:#a9744a;--sh:#57371f;--o:0.35;--dx:-1.31rem;--dy:4.73rem;--r:-31deg;--dly:0.04s"></i>
+        <i class="g1 grit r3" style="--x:0.4%;--y:22.3%;--s:4.0px;--ar:1.05;--hi:#d9b47f;--c:#a9744a;--sh:#57371f;--o:0.75;--dx:0.01rem;--dy:8.28rem;--r:-46deg;--dly:0.26s"></i>
+        <i class="g1 grit r2" style="--x:8.5%;--y:19.1%;--s:3.8px;--ar:1.00;--hi:#a9744a;--c:#6e452a;--sh:#331d10;--o:0.51;--dx:0.85rem;--dy:8.77rem;--r:-186deg;--dly:0.21s"></i>
+        <i class="g1 grit r3" style="--x:52.9%;--y:17.8%;--s:2.7px;--ar:1.17;--hi:#e8cfa5;--c:#b98354;--sh:#6b4526;--o:0.78;--dx:-0.77rem;--dy:6.29rem;--r:168deg;--dly:0.23s"></i>
+        <i class="g1 soft" style="--x:67.2%;--y:23.7%;--s:10.3px;--ar:0.73;--hi:#a9744a;--c:#6e452a;--sh:#331d10;--o:0.14;--dx:0.87rem;--dy:6.27rem;--r:-20deg;--dly:0.01s"></i>
+        <i class="g1 far" style="--x:46.5%;--y:33.3%;--s:2.7px;--ar:1.09;--hi:#d99a6b;--c:#9b5a34;--sh:#4e2a16;--o:0.61;--dx:-0.50rem;--dy:7.28rem;--r:-14deg;--dly:0.01s"></i>
+        <i class="g1 frag f1" style="--x:16.3%;--y:19.1%;--s:5.6px;--ar:0.63;--hi:#f0d7ae;--c:#c89a67;--sh:#7a5230;--o:0.66;--dx:-0.27rem;--dy:6.48rem;--r:253deg;--dly:0.23s"></i>
+        <i class="g1 frag f2" style="--x:18.3%;--y:24.9%;--s:8.2px;--ar:0.71;--hi:#e0a878;--c:#b06a3e;--sh:#5f341c;--o:0.91;--dx:-0.52rem;--dy:7.00rem;--r:-146deg;--dly:0.21s"></i>
+        <i class="g1 frag f1" style="--x:95.8%;--y:23.2%;--s:7.0px;--ar:0.77;--hi:#f0d7ae;--c:#c89a67;--sh:#7a5230;--o:0.91;--dx:-0.47rem;--dy:8.52rem;--r:131deg;--dly:0.11s"></i>
+        <i class="g1 grit r3 settle" style="--x:61.5%;--y:20.4%;--s:3.6px;--ar:0.79;--hi:#f7e8c8;--c:#e0c08f;--sh:#9a7448;--o:0.68;--dx:0.29rem;--dy:8.99rem;--r:99deg;--dly:0.25s"></i>
+        <i class="g1 soft" style="--x:89.5%;--y:20.5%;--s:14.7px;--ar:0.94;--hi:#e0a878;--c:#b06a3e;--sh:#5f341c;--o:0.12;--dx:0.18rem;--dy:4.72rem;--r:-41deg;--dly:0.05s"></i>
+        <i class="g1" style="--x:4.1%;--y:16.2%;--s:2.3px;--ar:1.08;--hi:#e8cfa5;--c:#b98354;--sh:#6b4526;--o:0.61;--dx:-0.82rem;--dy:6.83rem;--r:3deg;--dly:0.04s"></i>
+        <i class="g1 grit r2" style="--x:38.3%;--y:22.7%;--s:3.3px;--ar:1.16;--hi:#d9b47f;--c:#a9744a;--sh:#57371f;--o:0.62;--dx:0.90rem;--dy:6.05rem;--r:-179deg;--dly:0.27s"></i>
+        <i class="g1 soft" style="--x:97.0%;--y:20.8%;--s:15.7px;--ar:0.80;--hi:#d99a6b;--c:#9b5a34;--sh:#4e2a16;--o:0.16;--dx:-0.23rem;--dy:6.77rem;--r:-32deg;--dly:0.10s"></i>
+        <i class="g1 far" style="--x:41.1%;--y:32.5%;--s:1.8px;--ar:1.03;--hi:#d9b47f;--c:#a9744a;--sh:#57371f;--o:0.57;--dx:0.56rem;--dy:5.95rem;--r:-43deg;--dly:0.06s"></i>
+        <i class="g1" style="--x:78.1%;--y:29.1%;--s:2.7px;--ar:0.93;--hi:#f7e8c8;--c:#e0c08f;--sh:#9a7448;--o:0.53;--dx:1.44rem;--dy:4.49rem;--r:-71deg;--dly:0.14s"></i>
+        <i class="g1 grit r3" style="--x:53.6%;--y:19.0%;--s:2.6px;--ar:0.88;--hi:#f7e8c8;--c:#e0c08f;--sh:#9a7448;--o:0.72;--dx:-0.32rem;--dy:8.30rem;--r:-126deg;--dly:0.21s"></i>
+        <i class="g1 frag f3" style="--x:21.6%;--y:22.9%;--s:5.4px;--ar:0.78;--hi:#e8cfa5;--c:#b98354;--sh:#6b4526;--o:0.66;--dx:-0.06rem;--dy:7.14rem;--r:-215deg;--dly:0.26s"></i>
+        <i class="g1 grit r3" style="--x:64.8%;--y:21.9%;--s:4.2px;--ar:0.87;--hi:#d99a6b;--c:#9b5a34;--sh:#4e2a16;--o:0.50;--dx:-0.64rem;--dy:8.66rem;--r:184deg;--dly:0.28s"></i>
+        <i class="g1 frag f4 settle" style="--x:25.4%;--y:20.1%;--s:8.6px;--ar:0.89;--hi:#d9b47f;--c:#a9744a;--sh:#57371f;--o:0.89;--dx:-0.19rem;--dy:8.61rem;--r:-168deg;--dly:0.03s"></i>
+        <i class="g1 soft" style="--x:48.1%;--y:25.3%;--s:12.8px;--ar:0.73;--hi:#f7e8c8;--c:#e0c08f;--sh:#9a7448;--o:0.19;--dx:-0.36rem;--dy:4.51rem;--r:-21deg;--dly:0.11s"></i>
+        <i class="g1 frag f1" style="--x:12.1%;--y:23.5%;--s:8.5px;--ar:0.73;--hi:#d9b47f;--c:#a9744a;--sh:#57371f;--o:0.92;--dx:-0.06rem;--dy:8.29rem;--r:-95deg;--dly:0.01s"></i>
+        <i class="g2 far" style="--x:49.0%;--y:18.7%;--s:1.6px;--ar:0.86;--hi:#d99a6b;--c:#9b5a34;--sh:#4e2a16;--o:0.43;--dx:1.39rem;--dy:7.22rem;--r:58deg;--dly:0.11s"></i>
+        <i class="g2 soft" style="--x:10.6%;--y:26.1%;--s:8.7px;--ar:0.98;--hi:#d9b47f;--c:#a9744a;--sh:#57371f;--o:0.18;--dx:0.82rem;--dy:4.75rem;--r:-12deg;--dly:0.19s"></i>
+        <i class="g2 grit r1 settle" style="--x:27.6%;--y:16.3%;--s:2.9px;--ar:0.67;--hi:#e8cfa5;--c:#b98354;--sh:#6b4526;--o:0.66;--dx:0.42rem;--dy:8.95rem;--r:-147deg;--dly:0.20s"></i>
+        <i class="g2 grit r2" style="--x:71.5%;--y:14.7%;--s:3.9px;--ar:1.02;--hi:#d9b47f;--c:#a9744a;--sh:#57371f;--o:0.48;--dx:-0.70rem;--dy:7.06rem;--r:-73deg;--dly:0.09s"></i>
+        <i class="g2 grit r3" style="--x:38.9%;--y:17.3%;--s:4.2px;--ar:1.06;--hi:#f7e8c8;--c:#e0c08f;--sh:#9a7448;--o:0.77;--dx:-0.25rem;--dy:7.53rem;--r:-83deg;--dly:0.11s"></i>
+        <i class="g2 grit r1" style="--x:13.8%;--y:19.0%;--s:3.6px;--ar:1.18;--hi:#f0d7ae;--c:#c89a67;--sh:#7a5230;--o:0.51;--dx:0.20rem;--dy:8.65rem;--r:129deg;--dly:0.28s"></i>
+        <i class="g2 frag f1" style="--x:41.6%;--y:20.5%;--s:6.1px;--ar:0.62;--hi:#e8cfa5;--c:#b98354;--sh:#6b4526;--o:0.75;--dx:0.09rem;--dy:7.93rem;--r:-100deg;--dly:0.27s"></i>
+        <i class="g2 soft" style="--x:32.4%;--y:26.9%;--s:9.7px;--ar:0.89;--hi:#e8cfa5;--c:#b98354;--sh:#6b4526;--o:0.17;--dx:0.48rem;--dy:6.02rem;--r:16deg;--dly:0.01s"></i>
+        <i class="g2 frag f4" style="--x:24.1%;--y:23.5%;--s:7.1px;--ar:0.77;--hi:#e8cfa5;--c:#b98354;--sh:#6b4526;--o:0.78;--dx:-0.33rem;--dy:7.31rem;--r:-196deg;--dly:0.11s"></i>
+        <i class="g2 frag f2" style="--x:97.0%;--y:14.8%;--s:8.3px;--ar:0.65;--hi:#d9b47f;--c:#a9744a;--sh:#57371f;--o:0.87;--dx:-0.17rem;--dy:7.53rem;--r:-156deg;--dly:0.14s"></i>
+        <i class="g2" style="--x:55.3%;--y:16.1%;--s:1.6px;--ar:0.85;--hi:#d9b47f;--c:#a9744a;--sh:#57371f;--o:0.51;--dx:-0.79rem;--dy:7.49rem;--r:-26deg;--dly:0.02s"></i>
+        <i class="g2" style="--x:52.4%;--y:34.4%;--s:2.5px;--ar:1.07;--hi:#d99a6b;--c:#9b5a34;--sh:#4e2a16;--o:0.62;--dx:0.97rem;--dy:7.08rem;--r:-53deg;--dly:0.23s"></i>
+        <i class="g2 frag f1 settle" style="--x:1.1%;--y:21.7%;--s:5.1px;--ar:0.69;--hi:#a9744a;--c:#6e452a;--sh:#331d10;--o:0.77;--dx:0.27rem;--dy:8.87rem;--r:-194deg;--dly:0.10s"></i>
+        <i class="g2 soft" style="--x:44.4%;--y:25.9%;--s:10.6px;--ar:0.83;--hi:#d99a6b;--c:#9b5a34;--sh:#4e2a16;--o:0.20;--dx:-1.28rem;--dy:4.89rem;--r:-4deg;--dly:0.00s"></i>
+        <i class="g2" style="--x:8.8%;--y:27.2%;--s:2.3px;--ar:1.12;--hi:#f7e8c8;--c:#e0c08f;--sh:#9a7448;--o:0.35;--dx:-0.38rem;--dy:6.08rem;--r:-65deg;--dly:0.06s"></i>
+        <i class="g2 grit r1" style="--x:62.0%;--y:20.8%;--s:3.4px;--ar:1.00;--hi:#d99a6b;--c:#9b5a34;--sh:#4e2a16;--o:0.67;--dx:0.78rem;--dy:8.78rem;--r:129deg;--dly:0.13s"></i>
+        <i class="g2 far" style="--x:17.3%;--y:29.8%;--s:1.7px;--ar:1.01;--hi:#d99a6b;--c:#9b5a34;--sh:#4e2a16;--o:0.62;--dx:-0.89rem;--dy:5.44rem;--r:-87deg;--dly:0.24s"></i>
+        <i class="g2 far" style="--x:94.1%;--y:25.9%;--s:2.4px;--ar:0.93;--hi:#d99a6b;--c:#9b5a34;--sh:#4e2a16;--o:0.35;--dx:0.05rem;--dy:5.08rem;--r:48deg;--dly:0.08s"></i>
+        <i class="g2" style="--x:58.7%;--y:22.3%;--s:2.3px;--ar:1.12;--hi:#a9744a;--c:#6e452a;--sh:#331d10;--o:0.41;--dx:-0.67rem;--dy:6.40rem;--r:-53deg;--dly:0.18s"></i>
+        <i class="g2" style="--x:91.7%;--y:15.7%;--s:2.3px;--ar:0.89;--hi:#d9b47f;--c:#a9744a;--sh:#57371f;--o:0.50;--dx:1.00rem;--dy:6.72rem;--r:-85deg;--dly:0.11s"></i>
+        <i class="g2 frag f1" style="--x:63.7%;--y:20.0%;--s:7.8px;--ar:0.69;--hi:#d99a6b;--c:#9b5a34;--sh:#4e2a16;--o:0.68;--dx:0.36rem;--dy:8.72rem;--r:140deg;--dly:0.27s"></i>
+        <i class="g2 grit r1" style="--x:79.3%;--y:16.9%;--s:4.2px;--ar:0.96;--hi:#f0d7ae;--c:#c89a67;--sh:#7a5230;--o:0.75;--dx:0.21rem;--dy:6.35rem;--r:111deg;--dly:0.14s"></i>
+        <i class="g2 frag f1 settle" style="--x:35.7%;--y:21.1%;--s:4.8px;--ar:0.79;--hi:#a9744a;--c:#6e452a;--sh:#331d10;--o:0.73;--dx:0.38rem;--dy:8.86rem;--r:122deg;--dly:0.18s"></i>
+        <i class="g2 frag f1" style="--x:67.8%;--y:20.3%;--s:7.7px;--ar:0.78;--hi:#e0a878;--c:#b06a3e;--sh:#5f341c;--o:0.88;--dx:0.19rem;--dy:6.82rem;--r:-183deg;--dly:0.02s"></i>
+        <i class="g2 grit r3" style="--x:3.6%;--y:21.2%;--s:4.3px;--ar:1.01;--hi:#e8cfa5;--c:#b98354;--sh:#6b4526;--o:0.49;--dx:0.42rem;--dy:5.70rem;--r:132deg;--dly:0.15s"></i>
+        <i class="g2 frag f4" style="--x:21.4%;--y:15.7%;--s:4.7px;--ar:0.82;--hi:#e8cfa5;--c:#b98354;--sh:#6b4526;--o:0.66;--dx:-0.32rem;--dy:8.00rem;--r:261deg;--dly:0.17s"></i>
+        <i class="g2" style="--x:84.2%;--y:23.7%;--s:1.9px;--ar:1.03;--hi:#e8cfa5;--c:#b98354;--sh:#6b4526;--o:0.46;--dx:-0.62rem;--dy:6.20rem;--r:-2deg;--dly:0.17s"></i>
+        <i class="g2 grit r3 settle" style="--x:81.6%;--y:15.6%;--s:4.1px;--ar:1.02;--hi:#e8cfa5;--c:#b98354;--sh:#6b4526;--o:0.64;--dx:-0.11rem;--dy:8.84rem;--r:73deg;--dly:0.09s"></i>
+        <i class="g2 far" style="--x:74.6%;--y:28.5%;--s:1.5px;--ar:0.85;--hi:#f0d7ae;--c:#c89a67;--sh:#7a5230;--o:0.54;--dx:0.49rem;--dy:6.00rem;--r:-17deg;--dly:0.27s"></i>
+        <i class="g2" style="--x:89.3%;--y:30.7%;--s:2.0px;--ar:0.99;--hi:#f0d7ae;--c:#c89a67;--sh:#7a5230;--o:0.39;--dx:-0.34rem;--dy:7.32rem;--r:-23deg;--dly:0.08s"></i>
+        <i class="g3 grit r3" style="--x:69.0%;--y:20.5%;--s:2.8px;--ar:0.73;--hi:#e8cfa5;--c:#b98354;--sh:#6b4526;--o:0.47;--dx:-0.24rem;--dy:7.62rem;--r:-119deg;--dly:0.24s"></i>
+        <i class="g3 soft" style="--x:50.8%;--y:27.7%;--s:9.0px;--ar:0.74;--hi:#f7e8c8;--c:#e0c08f;--sh:#9a7448;--o:0.17;--dx:-0.43rem;--dy:4.05rem;--r:-42deg;--dly:0.00s"></i>
+        <i class="g3 grit r1 settle" style="--x:74.8%;--y:15.5%;--s:3.5px;--ar:0.72;--hi:#d99a6b;--c:#9b5a34;--sh:#4e2a16;--o:0.76;--dx:-0.00rem;--dy:8.85rem;--r:-20deg;--dly:0.25s"></i>
+        <i class="g3 frag f2" style="--x:20.0%;--y:17.9%;--s:4.6px;--ar:0.77;--hi:#a9744a;--c:#6e452a;--sh:#331d10;--o:0.74;--dx:0.10rem;--dy:7.80rem;--r:-127deg;--dly:0.13s"></i>
+        <i class="g3 grit r3" style="--x:36.4%;--y:16.3%;--s:2.8px;--ar:0.70;--hi:#d99a6b;--c:#9b5a34;--sh:#4e2a16;--o:0.54;--dx:-0.76rem;--dy:6.59rem;--r:-115deg;--dly:0.14s"></i>
+        <i class="g3 frag f4" style="--x:54.9%;--y:24.5%;--s:8.5px;--ar:0.78;--hi:#d99a6b;--c:#9b5a34;--sh:#4e2a16;--o:0.92;--dx:-0.05rem;--dy:7.40rem;--r:-231deg;--dly:0.06s"></i>
+        <i class="g3 grit r1" style="--x:12.8%;--y:19.7%;--s:4.5px;--ar:0.68;--hi:#e0a878;--c:#b06a3e;--sh:#5f341c;--o:0.73;--dx:0.35rem;--dy:7.01rem;--r:105deg;--dly:0.25s"></i>
+        <i class="g3 soft" style="--x:81.2%;--y:20.7%;--s:8.3px;--ar:0.93;--hi:#a9744a;--c:#6e452a;--sh:#331d10;--o:0.14;--dx:0.10rem;--dy:5.92rem;--r:-30deg;--dly:0.26s"></i>
+        <i class="g3 frag f1" style="--x:26.0%;--y:17.8%;--s:4.8px;--ar:0.84;--hi:#d9b47f;--c:#a9744a;--sh:#57371f;--o:0.64;--dx:-0.39rem;--dy:8.46rem;--r:216deg;--dly:0.25s"></i>
+        <i class="g3 soft" style="--x:99.4%;--y:20.6%;--s:12.1px;--ar:0.98;--hi:#e0a878;--c:#b06a3e;--sh:#5f341c;--o:0.13;--dx:-0.72rem;--dy:4.44rem;--r:43deg;--dly:0.07s"></i>
+        <i class="g3" style="--x:83.9%;--y:16.8%;--s:2.7px;--ar:0.96;--hi:#a9744a;--c:#6e452a;--sh:#331d10;--o:0.46;--dx:1.14rem;--dy:6.82rem;--r:-47deg;--dly:0.13s"></i>
+        <i class="g3 frag f3" style="--x:92.0%;--y:24.6%;--s:9.8px;--ar:0.99;--hi:#e8cfa5;--c:#b98354;--sh:#6b4526;--o:0.70;--dx:0.15rem;--dy:7.27rem;--r:-194deg;--dly:0.14s"></i>
+        <i class="g3 soft" style="--x:30.2%;--y:23.1%;--s:14.8px;--ar:0.98;--hi:#e8cfa5;--c:#b98354;--sh:#6b4526;--o:0.17;--dx:-1.35rem;--dy:4.20rem;--r:-12deg;--dly:0.04s"></i>
+        <i class="g3 frag f4" style="--x:9.7%;--y:19.1%;--s:7.3px;--ar:1.03;--hi:#a9744a;--c:#6e452a;--sh:#331d10;--o:0.88;--dx:0.51rem;--dy:7.71rem;--r:-115deg;--dly:0.23s"></i>
+        <i class="g3 grit r1" style="--x:64.9%;--y:15.3%;--s:3.6px;--ar:1.05;--hi:#d99a6b;--c:#9b5a34;--sh:#4e2a16;--o:0.66;--dx:0.64rem;--dy:7.82rem;--r:123deg;--dly:0.02s"></i>
+        <i class="g3 frag f3" style="--x:87.7%;--y:19.6%;--s:6.4px;--ar:0.68;--hi:#a9744a;--c:#6e452a;--sh:#331d10;--o:0.69;--dx:0.07rem;--dy:7.81rem;--r:-198deg;--dly:0.16s"></i>
+        <i class="g3 grit r3" style="--x:93.8%;--y:18.5%;--s:3.1px;--ar:0.71;--hi:#e8cfa5;--c:#b98354;--sh:#6b4526;--o:0.70;--dx:0.04rem;--dy:7.57rem;--r:41deg;--dly:0.09s"></i>
+        <i class="g3 far" style="--x:5.1%;--y:27.4%;--s:2.1px;--ar:1.12;--hi:#e0a878;--c:#b06a3e;--sh:#5f341c;--o:0.54;--dx:-1.06rem;--dy:6.40rem;--r:-69deg;--dly:0.06s"></i>
+        <i class="g3 grit r1" style="--x:2.7%;--y:25.4%;--s:3.6px;--ar:0.65;--hi:#f7e8c8;--c:#e0c08f;--sh:#9a7448;--o:0.56;--dx:0.07rem;--dy:7.58rem;--r:-85deg;--dly:0.22s"></i>
+        <i class="g3 soft" style="--x:75.4%;--y:26.3%;--s:13.5px;--ar:0.81;--hi:#e0a878;--c:#b06a3e;--sh:#5f341c;--o:0.16;--dx:0.19rem;--dy:5.25rem;--r:-14deg;--dly:0.17s"></i>
+        <i class="g3 grit r2" style="--x:15.3%;--y:17.1%;--s:2.7px;--ar:0.91;--hi:#e0a878;--c:#b06a3e;--sh:#5f341c;--o:0.63;--dx:0.67rem;--dy:6.27rem;--r:-125deg;--dly:0.06s"></i>
+        <i class="g3 frag f1" style="--x:22.8%;--y:17.0%;--s:8.4px;--ar:0.65;--hi:#a9744a;--c:#6e452a;--sh:#331d10;--o:0.63;--dx:-0.12rem;--dy:6.64rem;--r:99deg;--dly:0.10s"></i>
+        <i class="g3" style="--x:34.3%;--y:33.7%;--s:2.8px;--ar:0.89;--hi:#f0d7ae;--c:#c89a67;--sh:#7a5230;--o:0.42;--dx:-0.44rem;--dy:4.61rem;--r:-87deg;--dly:0.16s"></i>
+        <i class="g3 soft" style="--x:42.6%;--y:28.7%;--s:10.2px;--ar:0.70;--hi:#f7e8c8;--c:#e0c08f;--sh:#9a7448;--o:0.11;--dx:-0.70rem;--dy:4.42rem;--r:13deg;--dly:0.11s"></i>
+        <i class="g3" style="--x:49.8%;--y:15.9%;--s:2.2px;--ar:1.13;--hi:#d9b47f;--c:#a9744a;--sh:#57371f;--o:0.54;--dx:1.24rem;--dy:7.26rem;--r:-53deg;--dly:0.13s"></i>
+        <i class="g3 frag f3" style="--x:59.4%;--y:20.3%;--s:8.2px;--ar:0.95;--hi:#f7e8c8;--c:#e0c08f;--sh:#9a7448;--o:0.69;--dx:-0.37rem;--dy:8.57rem;--r:178deg;--dly:0.10s"></i>
+        <i class="g3 grit r1" style="--x:43.2%;--y:23.8%;--s:4.0px;--ar:0.67;--hi:#e8cfa5;--c:#b98354;--sh:#6b4526;--o:0.46;--dx:0.41rem;--dy:8.79rem;--r:-15deg;--dly:0.20s"></i>
+        <i class="g3 frag f3 settle" style="--x:63.9%;--y:15.5%;--s:5.7px;--ar:1.00;--hi:#d99a6b;--c:#9b5a34;--sh:#4e2a16;--o:0.74;--dx:-0.12rem;--dy:9.07rem;--r:253deg;--dly:0.04s"></i>
+        <i class="g4" style="--x:41.6%;--y:33.2%;--s:1.7px;--ar:1.12;--hi:#e0a878;--c:#b06a3e;--sh:#5f341c;--o:0.47;--dx:0.17rem;--dy:7.22rem;--r:79deg;--dly:0.06s"></i>
+        <i class="g4 grit r1" style="--x:78.9%;--y:14.2%;--s:2.8px;--ar:1.15;--hi:#e8cfa5;--c:#b98354;--sh:#6b4526;--o:0.49;--dx:-0.71rem;--dy:7.40rem;--r:11deg;--dly:0.20s"></i>
+        <i class="g4 grit r2" style="--x:24.5%;--y:19.3%;--s:4.2px;--ar:0.86;--hi:#f7e8c8;--c:#e0c08f;--sh:#9a7448;--o:0.51;--dx:0.48rem;--dy:6.02rem;--r:-52deg;--dly:0.18s"></i>
+        <i class="g4 far" style="--x:62.7%;--y:20.6%;--s:2.1px;--ar:0.99;--hi:#e8cfa5;--c:#b98354;--sh:#6b4526;--o:0.49;--dx:0.34rem;--dy:5.23rem;--r:22deg;--dly:0.19s"></i>
+        <i class="g4 frag f3" style="--x:88.9%;--y:24.2%;--s:9.9px;--ar:0.89;--hi:#e0a878;--c:#b06a3e;--sh:#5f341c;--o:0.71;--dx:0.43rem;--dy:8.88rem;--r:-195deg;--dly:0.17s"></i>
+        <i class="g4 frag f4" style="--x:25.6%;--y:14.1%;--s:7.3px;--ar:1.03;--hi:#d9b47f;--c:#a9744a;--sh:#57371f;--o:0.88;--dx:0.49rem;--dy:6.45rem;--r:175deg;--dly:0.20s"></i>
+        <i class="g4 frag f1" style="--x:99.4%;--y:22.7%;--s:5.4px;--ar:0.89;--hi:#d99a6b;--c:#9b5a34;--sh:#4e2a16;--o:0.81;--dx:-0.26rem;--dy:7.69rem;--r:-233deg;--dly:0.16s"></i>
+        <i class="g4 soft" style="--x:68.0%;--y:20.4%;--s:14.9px;--ar:0.77;--hi:#e8cfa5;--c:#b98354;--sh:#6b4526;--o:0.13;--dx:1.12rem;--dy:4.09rem;--r:33deg;--dly:0.14s"></i>
+        <i class="g4 frag f4" style="--x:19.5%;--y:21.2%;--s:6.2px;--ar:0.89;--hi:#e0a878;--c:#b06a3e;--sh:#5f341c;--o:0.66;--dx:0.42rem;--dy:7.11rem;--r:192deg;--dly:0.02s"></i>
+        <i class="g4 grit r2" style="--x:37.7%;--y:23.3%;--s:3.7px;--ar:1.05;--hi:#d99a6b;--c:#9b5a34;--sh:#4e2a16;--o:0.54;--dx:0.82rem;--dy:5.83rem;--r:136deg;--dly:0.21s"></i>
+        <i class="g4" style="--x:49.2%;--y:21.1%;--s:2.1px;--ar:0.95;--hi:#f7e8c8;--c:#e0c08f;--sh:#9a7448;--o:0.60;--dx:0.41rem;--dy:4.82rem;--r:31deg;--dly:0.21s"></i>
+        <i class="g4" style="--x:57.7%;--y:19.1%;--s:1.8px;--ar:1.13;--hi:#a9744a;--c:#6e452a;--sh:#331d10;--o:0.59;--dx:-1.39rem;--dy:4.46rem;--r:74deg;--dly:0.14s"></i>
+        <i class="g4" style="--x:1.6%;--y:17.2%;--s:1.8px;--ar:1.04;--hi:#d9b47f;--c:#a9744a;--sh:#57371f;--o:0.54;--dx:0.34rem;--dy:6.14rem;--r:48deg;--dly:0.22s"></i>
+        <i class="g4 far" style="--x:51.3%;--y:27.0%;--s:2.5px;--ar:0.94;--hi:#f7e8c8;--c:#e0c08f;--sh:#9a7448;--o:0.41;--dx:0.88rem;--dy:7.16rem;--r:49deg;--dly:0.03s"></i>
+        <i class="g4 frag f3" style="--x:34.8%;--y:22.5%;--s:4.6px;--ar:0.76;--hi:#a9744a;--c:#6e452a;--sh:#331d10;--o:0.88;--dx:-0.16rem;--dy:7.22rem;--r:-184deg;--dly:0.12s"></i>
+        <i class="g4 grit r2" style="--x:92.9%;--y:20.7%;--s:4.5px;--ar:0.72;--hi:#d9b47f;--c:#a9744a;--sh:#57371f;--o:0.52;--dx:0.06rem;--dy:8.40rem;--r:11deg;--dly:0.25s"></i>
+        <i class="g4 frag f1" style="--x:74.1%;--y:22.3%;--s:7.3px;--ar:0.89;--hi:#d9b47f;--c:#a9744a;--sh:#57371f;--o:0.88;--dx:-0.49rem;--dy:7.84rem;--r:-233deg;--dly:0.20s"></i>
+        <i class="g4 far" style="--x:11.9%;--y:29.5%;--s:1.7px;--ar:0.86;--hi:#f7e8c8;--c:#e0c08f;--sh:#9a7448;--o:0.62;--dx:-1.01rem;--dy:7.47rem;--r:-83deg;--dly:0.03s"></i>
+        <i class="g4 frag f4" style="--x:9.6%;--y:16.3%;--s:7.7px;--ar:0.74;--hi:#d9b47f;--c:#a9744a;--sh:#57371f;--o:0.77;--dx:0.52rem;--dy:7.30rem;--r:-203deg;--dly:0.22s"></i>
+        <i class="g4 grit r2" style="--x:84.6%;--y:14.3%;--s:4.5px;--ar:1.05;--hi:#d99a6b;--c:#9b5a34;--sh:#4e2a16;--o:0.53;--dx:-0.11rem;--dy:6.45rem;--r:1deg;--dly:0.12s"></i>
+      </div>
+      <div class="paper-half paper-half-top"><div class="paper-panel"></div></div>
+      <div class="paper-half paper-half-bottom"><div class="paper-panel"></div></div>
       <div class="paper-fade"></div>
     </div>
     <button class="marquee-toggle" id="marqueePause" type="button" aria-pressed="false" aria-label="Pause animation"><svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="2" width="4" height="12" rx="1"></rect><rect x="9.5" y="2" width="4" height="12" rx="1"></rect></svg><svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 2.2c0-.9 1-1.5 1.8-1L13.2 7c.8.5.8 1.5 0 2l-6.9 5.8c-.8.6-1.8 0-1.8-.9V2.2z"></path></svg></button>
@@ -930,6 +1157,35 @@ button.branch-map-link { width: 100%; padding: 0; border: 0; background: transpa
     </ul>
   </section>
 
+  <section class="content-section" id="recommendations" aria-labelledby="recommendations-title">
+    <div class="section-head">
+      <div><p class="eyebrow">Recommendations</p><h2 id="recommendations-title">What People Said About Me</h2></div>
+      <p class="section-lede">Recommendations from CEOs, managers, and professors on LinkedIn.</p>
+    </div>
+    <div class="recommendations-grid">
+      <figure class="recommendation-card">
+        <a class="recommendation-link" href="https://www.linkedin.com/in/nikhilvardhanmaroju/details/recommendations/" target="_blank" rel="noopener noreferrer" aria-label="Read on LinkedIn: recommendation from Melanie Muscolo, Vice President of Growth and Strategic Engagement at Buckeye Innovation">
+          <img src="assets/asset-27.png" width="1388" height="617" alt="LinkedIn recommendation from Melanie Muscolo, Vice President of Growth and Strategic Engagement at Buckeye Innovation">
+        </a>
+      </figure>
+      <figure class="recommendation-card">
+        <a class="recommendation-link" href="https://www.linkedin.com/in/nikhilvardhanmaroju/details/recommendations/" target="_blank" rel="noopener noreferrer" aria-label="Read on LinkedIn: recommendation from Mayank Sharma, Co-Founder at BusinExperts">
+          <img src="assets/asset-28.png" width="1388" height="317" alt="LinkedIn recommendation from Mayank Sharma, Co-Founder at BusinExperts">
+        </a>
+      </figure>
+      <figure class="recommendation-card">
+        <a class="recommendation-link" href="https://www.linkedin.com/in/nikhilvardhanmaroju/details/recommendations/" target="_blank" rel="noopener noreferrer" aria-label="Read on LinkedIn: recommendation from Kendall Goodrich, Professor at Wright State University">
+          <img src="assets/asset-29.png" width="1388" height="489" alt="LinkedIn recommendation from Kendall Goodrich, Professor at Wright State University">
+        </a>
+      </figure>
+      <figure class="recommendation-card">
+        <a class="recommendation-link" href="https://www.linkedin.com/in/nikhilvardhanmaroju/details/recommendations/" target="_blank" rel="noopener noreferrer" aria-label="Read on LinkedIn: recommendation from Steve Paris, CPG marketing and loyalty analytics">
+          <img src="assets/asset-30.png" width="1388" height="384" alt="LinkedIn recommendation from Steve Paris, CPG marketing and loyalty analytics">
+        </a>
+      </figure>
+    </div>
+  </section>
+
   <section class="content-section" id="contact">
     <div class="section-head">
       <div><p class="eyebrow">Contact</p><h2 class="contact-title"><span>Great ideas grow</span><span>when shared</span></h2></div>
@@ -943,7 +1199,7 @@ button.branch-map-link { width: 100%; padding: 0; border: 0; background: transpa
       <section class="writing">
         <div class="article-grid">
           <a class="article-card" href="https://www.linkedin.com/pulse/14-linkedin-engagement-hacks-i-learned-student-actually-maroju-2jlmc/" target="_blank" rel="noopener noreferrer" aria-label="Read on LinkedIn: 14 LinkedIn Engagement Hacks I Learned as a Student (That Actually Work)">
-            <span class="article-card-media"><img src="assets/asset-27.png" alt="Banner artwork for the article 14 LinkedIn Engagement Hacks I Learned as a Student" width="1279" height="720"></span>
+            <span class="article-card-media"><img src="assets/asset-31.png" alt="Banner artwork for the article 14 LinkedIn Engagement Hacks I Learned as a Student" width="1279" height="720"></span>
             <span class="article-card-body">
               <span class="article-card-title">14 LinkedIn Engagement Hacks I Learned as a Student (That Actually Work)</span>
               <span class="article-card-text">When I started my Master's in Marketing &amp; Business Analytics, I wanted more than just classroom theory. I wanted to put concepts into practice.</span>
@@ -951,7 +1207,7 @@ button.branch-map-link { width: 100%; padding: 0; border: 0; background: transpa
             </span>
           </a>
           <a class="article-card" href="https://www.linkedin.com/pulse/web-analytics-beyond-traffic-kpis-actually-matter-2025-maroju-xiykc/" target="_blank" rel="noopener noreferrer" aria-label="Read on LinkedIn: Web Analytics Beyond Traffic: The KPIs That Actually Matter in 2025">
-            <span class="article-card-media"><img src="assets/asset-28.png" alt="Banner artwork for the article Web Analytics Beyond Traffic: The KPIs That Actually Matter in 2025" width="1279" height="720"></span>
+            <span class="article-card-media"><img src="assets/asset-32.png" alt="Banner artwork for the article Web Analytics Beyond Traffic: The KPIs That Actually Matter in 2025" width="1279" height="720"></span>
             <span class="article-card-body">
               <span class="article-card-title">Web Analytics Beyond Traffic: The KPIs That Actually Matter in 2025</span>
               <span class="article-card-text">Beyond Traffic – What Really Moves the Needle We all love to celebrate a spike in traffic. It feels like success: more eyes, more visits, more potential.</span>
@@ -959,7 +1215,7 @@ button.branch-map-link { width: 100%; padding: 0; border: 0; background: transpa
             </span>
           </a>
           <a class="article-card" href="https://www.linkedin.com/pulse/97-nobody-talks-why-modern-marketing-shifting-from-campaigns-maroju-4f9uc/" target="_blank" rel="noopener noreferrer" aria-label="Read on LinkedIn: The 97% Nobody Talks About: Why Modern Marketing Is Shifting From Campaigns to Signals">
-            <span class="article-card-media"><img src="assets/asset-29.png" alt="Banner artwork for the article The 97% Nobody Talks About: Why Modern Marketing Is Shifting From Campaigns to Signals" width="1279" height="720"></span>
+            <span class="article-card-media"><img src="assets/asset-33.png" alt="Banner artwork for the article The 97% Nobody Talks About: Why Modern Marketing Is Shifting From Campaigns to Signals" width="1279" height="720"></span>
             <span class="article-card-body">
               <span class="article-card-title">The 97% Nobody Talks About: Why Modern Marketing Is Shifting From Campaigns to Signals</span>
               <span class="article-card-text">The Problem Isn't Traffic. It's What Happens After.</span>
@@ -967,7 +1223,7 @@ button.branch-map-link { width: 100%; padding: 0; border: 0; background: transpa
             </span>
           </a>
           <a class="article-card" href="https://www.linkedin.com/pulse/just-seo-anymore-5-optimizations-every-marketer-should-maroju-c4b0f/" target="_blank" rel="noopener noreferrer" aria-label="Read on LinkedIn: Not Just SEO Anymore: 5 Optimizations Every Marketer Should Know.">
-            <span class="article-card-media"><img src="assets/asset-30.png" alt="Banner artwork for the article Not Just SEO Anymore: 5 Optimizations Every Marketer Should Know" width="1279" height="720"></span>
+            <span class="article-card-media"><img src="assets/asset-34.png" alt="Banner artwork for the article Not Just SEO Anymore: 5 Optimizations Every Marketer Should Know" width="1279" height="720"></span>
             <span class="article-card-body">
               <span class="article-card-title">Not Just SEO Anymore: 5 Optimizations Every Marketer Should Know.</span>
               <span class="article-card-text">Have you noticed how marketing keeps inventing new acronyms? First it was SEO, then came AEO, now we've got GEO, AIO, and SXO. At this point, it almost feels like marketers are competing with universities for who can come up with the most...</span>
@@ -978,7 +1234,7 @@ button.branch-map-link { width: 100%; padding: 0; border: 0; background: transpa
       </section>
       <div class="blog-block">
         <a class="blog-block-logo-link" href="https://technickmarketing.com" target="_blank" rel="noopener noreferrer" aria-label="Visit technickmarketing.com, my blog (opens in a new tab)">
-          <span class="blog-block-logo-shape"><img src="assets/asset-31.png" alt="TechNick Marketing logo" width="252" height="250"></span>
+          <span class="blog-block-logo-shape"><img src="assets/asset-35.png" alt="TechNick Marketing logo" width="252" height="250"></span>
         </a>
         <div class="blog-block-copy">
           <span class="blog-block-eyebrow">My blog</span>
@@ -1093,6 +1349,7 @@ button.branch-map-link { width: 100%; padding: 0; border: 0; background: transpa
     { selector: ".about-copy", base: 80 },
     { selector: ".timeline", base: 120 },
     { selector: ".credential-group", base: 85 },
+    { selector: ".recommendation-card", base: 85 },
     { selector: ".industries-head", base: 0 },
     { selector: ".industry-item", base: 55 },
     { selector: ".contact-actions", base: 0 },
